@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ระบบนัดหมายครูที่ปรึกษา (Advisor Appointment System) — ต้นแบบ Frontend ตามเอกสาร Design.md" />
+  <title>ระบบนัดหมายครูที่ปรึกษา | Advisor Appointment System</title>
+
+  <!-- Google Fonts: Noto Sans Thai (Fallback to system sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS3 Design System (Mobile-first) -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard & screen reader accessibility -->
+  <a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- Prototype / Mock Mode Global Banner (Honors requirement: no fake real-save claims) -->
+  <div class="prototype-banner" role="status" aria-live="polite">
+    <span class="prototype-banner__badge">PROTOTYPE</span>
+    <span class="prototype-banner__text">
+      โหมดจำลอง (Mock Data) — ยังไม่เชื่อมต่อ Backend/Database การส่งฟอร์มเป็นการจำลองสถานะบนหน้าจอชั่วคราวเท่านั้น
+    </span>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app" class="app-shell">
+    <!-- Dynamic Top Header (hidden on login screen) -->
+    <header id="app-header" class="app-header" hidden></header>
+
+    <!-- Desktop / Tablet Side Navigation (hidden on mobile & login) -->
+    <aside id="side-nav" class="side-nav" aria-label="เมนูหลัก" hidden></aside>
+
+    <!-- Main View Container -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <!-- Views rendered dynamically by Vanilla JS -->
+    </main>
+
+    <!-- Mobile Bottom Navigation (max 4 items per Design.md §4.2, hidden on forms & login) -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="เมนูนำทางหลักบนมือถือ" hidden></nav>
+  </div>
+
+  <!-- Accessible Modal / Bottom Sheet Container -->
+  <div id="modal-root" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Vanilla JavaScript Modules (defer preserves execution order and works on both file:// and http://) -->
+  <script defer src="js/mock-data.js"></script>
+  <script defer src="js/validators.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/views-auth.js"></script>
+  <script defer src="js/views-student.js"></script>
+  <script defer src="js/views-advisor.js"></script>
+  <script defer src="js/views-admin.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
